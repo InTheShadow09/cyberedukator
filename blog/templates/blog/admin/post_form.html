@@ -1,0 +1,96 @@
+{% extends 'blog/admin/base_admin.html' %}
+
+{% block title %}{{ action }} post{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">{{ action }} post</h1>
+    <a href="{% url 'blog:admin_posts' %}" class="btn btn-outline">← Powrót do listy</a>
+</div>
+
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.title.id_for_label }}" class="form-label">
+                Tytuł <span style="color: var(--color-danger);">*</span>
+            </label>
+            {{ form.title }}
+            {% if form.title.errors %}
+                <span style="color: var(--color-danger); font-size: 0.9rem; display: block; margin-top: 0.25rem;">{{ form.title.errors.0 }}</span>
+            {% endif %}
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+                <label for="{{ form.category.id_for_label }}" class="form-label">
+                    Kategoria <span style="color: var(--color-danger);">*</span>
+                </label>
+                {{ form.category }}
+                {% if form.category.errors %}
+                    <span style="color: var(--color-danger); font-size: 0.9rem; display: block; margin-top: 0.25rem;">{{ form.category.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.icon.id_for_label }}" class="form-label">Ikona (emoji)</label>
+                {{ form.icon }}
+                {% if form.icon.errors %}
+                    <span style="color: var(--color-danger); font-size: 0.9rem; display: block; margin-top: 0.25rem;">{{ form.icon.errors.0 }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.excerpt.id_for_label }}" class="form-label">
+                Krótki opis <span style="color: var(--color-danger);">*</span>
+            </label>
+            {{ form.excerpt }}
+            {% if form.excerpt.errors %}
+                <span style="color: var(--color-danger); font-size: 0.9rem; display: block; margin-top: 0.25rem;">{{ form.excerpt.errors.0 }}</span>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.content.id_for_label }}" class="form-label">
+                Treść artykułu <span style="color: var(--color-danger);">*</span>
+            </label>
+            {{ form.content }}
+            {% if form.content.errors %}
+                <span style="color: var(--color-danger); font-size: 0.9rem; display: block; margin-top: 0.25rem;">{{ form.content.errors.0 }}</span>
+            {% endif %}
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+                <label for="{{ form.status.id_for_label }}" class="form-label">
+                    Status <span style="color: var(--color-danger);">*</span>
+                </label>
+                {{ form.status }}
+                {% if form.status.errors %}
+                    <span style="color: var(--color-danger); font-size: 0.9rem; display: block; margin-top: 0.25rem;">{{ form.status.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.published_at.id_for_label }}" class="form-label">Data publikacji</label>
+                {{ form.published_at }}
+                {% if form.published_at.errors %}
+                    <span style="color: var(--color-danger); font-size: 0.9rem; display: block; margin-top: 0.25rem;">{{ form.published_at.errors.0 }}</span>
+                {% endif %}
+                <small style="color: var(--color-text-secondary); display: block; margin-top: 0.25rem;">
+                    Zostaw puste aby ustawić automatycznie przy publikacji
+                </small>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">
+                {% if post %}💾 Zaktualizuj post{% else %}📝 Opublikuj post{% endif %}
+            </button>
+            <a href="{% url 'blog:admin_posts' %}" class="btn btn-outline">Anuluj</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

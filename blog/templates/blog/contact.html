@@ -1,0 +1,122 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Kontakt - CyberEdukator{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-hero {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(0, 217, 255, 0.1) 100%);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .contact-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .contact-container {
+        max-width: 800px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .contact-card {
+        background: var(--color-surface);
+        padding: 2rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border);
+        text-align: center;
+    }
+
+    .contact-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .contact-card h3 {
+        color: var(--color-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-form {
+        background: var(--color-surface);
+        padding: 2rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border);
+    }
+
+    @media (max-width: 768px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-hero">
+    <h1>📧 Kontakt</h1>
+    <p style="font-size: 1.2rem; color: var(--color-text-secondary); max-width: 600px; margin: 0 auto;">
+        Masz pytania? Chętnie pomożemy!
+    </p>
+</div>
+
+<div class="contact-container">
+    <div class="contact-grid">
+        <div class="contact-card">
+            <div class="contact-icon">📧</div>
+            <h3>Email</h3>
+            <p style="color: var(--color-text-secondary);">
+                <a href="mailto:kontakt@cyberedukator.pl" style="color: var(--color-primary); text-decoration: none;">
+                    kontakt@cyberedukator.pl
+                </a>
+            </p>
+        </div>
+        <div class="contact-card">
+            <div class="contact-icon">💬</div>
+            <h3>Media społecznościowe</h3>
+            <p style="color: var(--color-text-secondary);">
+                Śledź nas na Twitterze/X<br>
+                <strong style="color: var(--color-primary);">@CyberEdukator</strong>
+            </p>
+        </div>
+    </div>
+
+    <div class="contact-form">
+        <h2 style="color: var(--color-primary); margin-bottom: 1.5rem;">Wyślij nam wiadomość</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="name" class="form-label">Imię i nazwisko</label>
+                <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="subject" class="form-label">Temat</label>
+                <input type="text" id="subject" name="subject" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="message" class="form-label">Wiadomość</label>
+                <textarea id="message" name="message" class="form-control" rows="6" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">📨 Wyślij wiadomość</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

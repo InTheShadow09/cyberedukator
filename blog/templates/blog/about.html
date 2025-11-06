@@ -1,0 +1,158 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}O nas - CyberEdukator{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-hero {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(0, 217, 255, 0.1) 100%);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .about-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .about-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    .about-section {
+        margin-bottom: 3rem;
+    }
+
+    .about-section h2 {
+        color: var(--color-primary);
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .about-section p {
+        line-height: 1.8;
+        color: var(--color-text-secondary);
+        margin-bottom: 1rem;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .team-member {
+        background: var(--color-surface);
+        padding: 2rem;
+        border-radius: var(--radius-lg);
+        text-align: center;
+        border: 1px solid var(--color-border);
+    }
+
+    .team-member-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+
+    .team-member-name {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin-bottom: 0.5rem;
+    }
+
+    .team-member-role {
+        color: var(--color-primary);
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+
+    .mission-box {
+        background: var(--color-surface);
+        padding: 2rem;
+        border-radius: var(--radius-lg);
+        border-left: 4px solid var(--color-primary);
+        margin: 2rem 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-hero">
+    <h1>🛡️ O nas</h1>
+    <p style="font-size: 1.2rem; color: var(--color-text-secondary); max-width: 600px; margin: 0 auto;">
+        CyberEdukator - Twoje źródło wiedzy o cyberbezpieczeństwie
+    </p>
+</div>
+
+<div class="about-content">
+    <div class="about-section">
+        <h2>Nasza misja</h2>
+        <div class="mission-box">
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text); margin: 0;">
+                <strong>Edukujemy, chronimy, wspieramy.</strong> Naszym celem jest upowszechnianie wiedzy o cyberbezpieczeństwie wśród użytkowników internetu w Polsce. Wierzymy, że każdy zasługuje na bezpieczne korzystanie z technologii.
+            </p>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h2>Kim jesteśmy?</h2>
+        <p>
+            CyberEdukator to zespół ekspertów ds. cyberbezpieczeństwa, programistów i edukatorów, którzy łączą siły, aby tworzyć przystępne treści edukacyjne. Nasz blog powstał z potrzeby dostarczenia Polakom rzetelnych informacji o zagrożeniach w sieci i metodach ochrony.
+        </p>
+        <p>
+            Od 2023 roku publikujemy artykuły, poradniki i analizy dotyczące aktualnych zagrożeń cybernetycznych. Naszą specjalnością jest tłumaczenie skomplikowanych zagadnień technicznych na język zrozumiały dla każdego.
+        </p>
+    </div>
+
+    <div class="about-section">
+        <h2>Co nas wyróżnia?</h2>
+        <ul style="line-height: 2; color: var(--color-text-secondary); padding-left: 2rem;">
+            <li><strong style="color: var(--color-text);">Praktyczna wiedza</strong> - koncentrujemy się na rozwiązaniach, które możesz wdrożyć od zaraz</li>
+            <li><strong style="color: var(--color-text);">Aktualne informacje</strong> - śledzis najnowsze zagrożenia i trendy w cyberbezpieczeństwie</li>
+            <li><strong style="color: var(--color-text);">Przystępny język</strong> - bez zbędnego żargonu technicznego</li>
+            <li><strong style="color: var(--color-text);">Bezpłatna edukacja</strong> - wszystkie materiały dostępne za darmo</li>
+        </ul>
+    </div>
+
+    <div class="about-section">
+        <h2>Nasz zespół</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-member-icon">👨‍💻</div>
+                <div class="team-member-name">Jan Kowalski</div>
+                <div class="team-member-role">Ekspert ds. Cyberbezpieczeństwa</div>
+                <p style="color: var(--color-text-secondary); font-size: 0.9rem;">15 lat doświadczenia w security</p>
+            </div>
+            <div class="team-member">
+                <div class="team-member-icon">👩‍💼</div>
+                <div class="team-member-name">Anna Nowak</div>
+                <div class="team-member-role">Redaktor Naczelna</div>
+                <p style="color: var(--color-text-secondary); font-size: 0.9rem;">Specjalistka od komunikacji</p>
+            </div>
+            <div class="team-member">
+                <div class="team-member-icon">👨‍🔬</div>
+                <div class="team-member-name">Piotr Wiśniewski</div>
+                <div class="team-member-role">Analityk Zagrożeń</div>
+                <p style="color: var(--color-text-secondary); font-size: 0.9rem;">Specjalista od malware</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h2>Skontaktuj się z nami</h2>
+        <p>
+            Masz pytania? Chcesz zaproponować temat artykułu? A może chcesz dołączyć do naszego zespołu? 
+            <a href="{% url 'blog:contact' %}" style="color: var(--color-primary); font-weight: 600;">Napisz do nas!</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

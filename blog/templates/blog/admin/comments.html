@@ -1,0 +1,73 @@
+{% extends 'blog/admin/base_admin.html' %}
+
+{% block title %}Zarządzanie komentarzami{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">Zarządzanie komentarzami</h1>
+</div>
+
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Autor</th>
+                    <th>Email</th>
+                    <th>Post</th>
+                    <th>Komentarz</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for comment in comments %}
+                <tr>
+                    <td><strong>{{ comment.name }}</strong></td>
+                    <td>{{ comment.email }}</td>
+                    <td>
+                        <a href="{% url 'blog:article_detail' comment.post.slug %}" style="color: var(--color-primary); text-decoration: none;">
+                            {{ comment.post.title|truncatewords:8 }}
+                        </a>
+                    </td>
+                    <td>{{ comment.body|truncatewords:15 }}</td>
+                    <td>{{ comment.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        {% if comment.approved %}
+                            <span class="badge badge-success">✓ Zatwierdzony</span>
+                        {% else %}
+                            <span class="badge badge-warning">⏳ Oczekuje</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 0.5rem;">
+                            {% if not comment.approved %}
+                                <form method="post" style="display: inline;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="approve">
+                                    <input type="hidden" name="comment_id" value="{{ comment.pk }}">
+                                    <button type="submit" class="btn btn-success" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">✓ Zatwierdź</button>
+                                </form>
+                            {% endif %}
+                            <form method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="comment_id" value="{{ comment.pk }}">
+                                <button type="submit" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="return confirm('Czy na pewno chcesz usunąć ten komentarz?')">🗑️ Usuń</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 2rem; color: var(--color-text-secondary);">
+                        Brak komentarzy
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,351 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CyberEdukator - Blog o Cyberbezpieczeństwie{% endblock %}</title>
+    <style>
+        :root {
+            --color-bg-dark: #0a0e27;
+            --color-bg-darker: #050816;
+            --color-surface: #1a1f3a;
+            --color-surface-light: #252b4a;
+            --color-primary: #00d9ff;
+            --color-primary-hover: #00b8d9;
+            --color-accent: #7c3aed;
+            --color-accent-hover: #6d28d9;
+            --color-text: #e5e7eb;
+            --color-text-secondary: #9ca3af;
+            --color-border: rgba(0, 217, 255, 0.2);
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-danger: #ef4444;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: "Courier New", monospace;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, var(--color-bg-darker) 0%, var(--color-bg-dark) 100%);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Alert messages */
+        .alert {
+            padding: 1rem 1.5rem;
+            margin: 1rem auto;
+            max-width: 1200px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.2);
+            border-left: 4px solid var(--color-success);
+            color: var(--color-success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.2);
+            border-left: 4px solid var(--color-danger);
+            color: var(--color-danger);
+        }
+
+        .alert-info {
+            background: rgba(0, 217, 255, 0.2);
+            border-left: 4px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(26, 31, 58, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand::before {
+            content: "🛡️";
+            font-size: 1.8rem;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .navbar-menu a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-bg-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-primary);
+            color: var(--color-bg-dark);
+        }
+
+        .btn-danger {
+            background: var(--color-danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* Form elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            color: var(--color-text);
+            font-size: 1rem;
+            font-family: var(--font-family);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar-menu {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .navbar-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'blog:home' %}" class="navbar-brand">CyberEdukator</a>
+            <ul class="navbar-menu">
+                <li><a href="{% url 'blog:home' %}">Strona główna</a></li>
+                <li><a href="{% url 'blog:home' %}#articles">Artykuły</a></li>
+                <li><a href="{% url 'blog:home' %}#categories">Kategorie</a></li>
+                {% if user.is_staff %}
+                    <li><a href="{% url 'blog:admin_dashboard' %}">Panel Admin</a></li>
+                {% endif %}
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'blog:logout' %}">Wyloguj ({{ user.username }})</a></li>
+                {% else %}
+                    <li><a href="{% url 'admin:index' %}">Zaloguj</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Main Content -->
+    {% block content %}
+    {% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CyberEdukator</h3>
+                <p style="color: var(--color-text-secondary); line-height: 1.6;">
+                    Twoje kompleksowe źródło wiedzy o cyberbezpieczeństwie. Edukujemy, chronimy, wspieramy.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Kategorie</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'blog:home' %}?category=phishing">Phishing</a></li>
+                    <li><a href="{% url 'blog:home' %}?category=malware">Malware</a></li>
+                    <li><a href="{% url 'blog:home' %}?category=passwords">Hasła</a></li>
+                    <li><a href="{% url 'blog:home' %}?category=network">Bezpieczeństwo sieci</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Przydatne linki</h3>
+                <ul class="footer-links">
+                    <li><a href="#">O nas</a></li>
+                    <li><a href="#">Kontakt</a></li>
+                    <li><a href="#">Polityka prywatności</a></li>
+                    <li><a href="#">Regulamin</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+    <h3>Przydatne linki</h3>
+    <ul class="footer-links">
+        <li><a href="{% url 'blog:about' %}">O nas</a></li>
+        <li><a href="{% url 'blog:contact' %}">Kontakt</a></li>
+        <li><a href="{% url 'blog:privacy' %}">Polityka prywatności</a></li>
+        <li><a href="{% url 'blog:terms' %}">Regulamin</a></li>
+    </ul>
+</div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CyberEdukator. Wszystkie prawa zastrzeżone. Stworzone z 🛡️ dla bezpieczniejszego Internetu.</p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

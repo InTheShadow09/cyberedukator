@@ -1,0 +1,47 @@
+{% extends 'blog/admin/base_admin.html' %}
+
+{% block title %}Zarządzanie kategoriami{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">Zarządzanie kategoriami</h1>
+    <a href="/django-admin/blog/category/add/" class="btn btn-primary">➕ Dodaj kategorię</a>
+</div>
+
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ikona</th>
+                    <th>Nazwa</th>
+                    <th>Slug</th>
+                    <th>Liczba postów</th>
+                    <th>Data utworzenia</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                <tr>
+                    <td style="font-size: 1.8rem;">{{ category.icon }}</td>
+                    <td><strong>{{ category.name }}</strong></td>
+                    <td><code style="background: var(--color-bg); padding: 0.25rem 0.5rem; border-radius: 4px;">{{ category.slug }}</code></td>
+                    <td><span class="badge badge-primary">{{ category.post_count }} postów</span></td>
+                    <td>{{ category.created_at|date:"Y-m-d" }}</td>
+                    <td>
+                        <a href="/django-admin/blog/category/{{ category.id }}/change/" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">✏️ Edytuj</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem; color: var(--color-text-secondary);">
+                        Brak kategorii. <a href="/django-admin/blog/category/add/" style="color: var(--color-primary);">Dodaj pierwszą kategorię</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'blog/admin/base_admin.html' %}
+
+{% block title %}Zarządzanie postami{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">Zarządzanie postami</h1>
+    <a href="{% url 'blog:add_post' %}" class="btn btn-primary">➕ Dodaj nowy post</a>
+</div>
+
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ikona</th>
+                    <th>Tytuł</th>
+                    <th>Kategoria</th>
+                    <th>Autor</th>
+                    <th>Data utworzenia</th>
+                    <th>Status</th>
+                    <th>Odsłony</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                <tr>
+                    <td style="font-size: 1.5rem;">{{ post.icon }}</td>
+                    <td><strong>{{ post.title }}</strong></td>
+                    <td><span class="badge badge-primary">{{ post.category.name }}</span></td>
+                    <td>{{ post.author.username }}</td>
+                    <td>{{ post.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        {% if post.status == 'published' %}
+                            <span class="badge badge-success">✓ Opublikowany</span>
+                        {% else %}
+                            <span class="badge badge-warning">⏳ Szkic</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ post.views }}</td>
+                    <td>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <a href="{% url 'blog:edit_post' post.pk %}" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">✏️ Edytuj</a>
+                            <a href="{% url 'blog:delete_post' post.pk %}" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="return confirm('Czy na pewno chcesz usunąć ten post?')">🗑️ Usuń</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 2rem; color: var(--color-text-secondary);">
+                        Brak postów. <a href="{% url 'blog:add_post' %}" style="color: var(--color-primary);">Dodaj pierwszy post</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

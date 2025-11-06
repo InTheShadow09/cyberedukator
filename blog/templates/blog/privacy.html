@@ -1,0 +1,195 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Polityka Prywatności - CyberEdukator{% endblock %}
+
+{% block extra_css %}
+<style>
+    .policy-hero {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(0, 217, 255, 0.1) 100%);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .policy-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .policy-content {
+        max-width: 900px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+    }
+
+    .policy-section {
+        margin-bottom: 3rem;
+    }
+
+    .policy-section h2 {
+        color: var(--color-primary);
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .policy-section h3 {
+        color: var(--color-text);
+        font-size: 1.3rem;
+        margin: 1.5rem 0 0.75rem;
+    }
+
+    .policy-section p, .policy-section li {
+        line-height: 1.8;
+        color: var(--color-text-secondary);
+        margin-bottom: 1rem;
+    }
+
+    .policy-section ul {
+        padding-left: 2rem;
+    }
+
+    .highlight-box {
+        background: var(--color-surface);
+        padding: 1.5rem;
+        border-radius: var(--radius-md);
+        border-left: 4px solid var(--color-primary);
+        margin: 1.5rem 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="policy-hero">
+    <h1>🔒 Polityka Prywatności</h1>
+    <p style="font-size: 1.1rem; color: var(--color-text-secondary);">
+        Ostatnia aktualizacja: 3 listopada 2025
+    </p>
+</div>
+
+<div class="policy-content">
+    <div class="highlight-box">
+        <p style="color: var(--color-text); margin: 0; font-size: 1.05rem;">
+            <strong>Twoja prywatność jest dla nas priorytetem.</strong> Ta polityka wyjaśnia, jakie dane zbieramy i jak je chronimy.
+        </p>
+    </div>
+
+    <div class="policy-section">
+        <h2>1. Administrator danych</h2>
+        <p>
+            Administratorem danych osobowych zbieranych za pośrednictwem serwisu CyberEdukator jest:<br>
+            <strong>CyberEdukator Sp. z o.o.</strong><br>
+            ul. Przykładowa 123<br>
+            00-001 Warszawa<br>
+            Email: privacy@cyberedukator.pl
+        </p>
+    </div>
+
+    <div class="policy-section">
+        <h2>2. Jakie dane zbieramy?</h2>
+        <h3>2.1 Dane podane dobrowolnie</h3>
+        <ul>
+            <li><strong>Komentarze</strong> - imię, email, treść komentarza</li>
+            <li><strong>Newsletter</strong> - adres email</li>
+            <li><strong>Formularz kontaktowy</strong> - imię, email, treść wiadomości</li>
+        </ul>
+
+        <h3>2.2 Dane zbierane automatycznie</h3>
+        <ul>
+            <li><strong>Pliki cookies</strong> - preferencje użytkownika, sesja</li>
+            <li><strong>Logi serwera</strong> - adres IP, typ przeglądarki, system operacyjny</li>
+            <li><strong>Statystyki</strong> - liczba odsłon, czas spędzony na stronie (anonimowo)</li>
+        </ul>
+    </div>
+
+    <div class="policy-section">
+        <h2>3. Cel przetwarzania danych</h2>
+        <p>Twoje dane przetwarzamy w celu:</p>
+        <ul>
+            <li>Publikacji komentarzy pod artykułami</li>
+            <li>Wysyłki newslettera z nowymi artykułami</li>
+            <li>Odpowiedzi na zapytania kontaktowe</li>
+            <li>Zapewnienia bezpieczeństwa serwisu</li>
+            <li>Analizy statystyk odwiedzin (anonimowo)</li>
+        </ul>
+    </div>
+
+    <div class="policy-section">
+        <h2>4. Podstawa prawna</h2>
+        <p>Przetwarzamy Twoje dane na podstawie:</p>
+        <ul>
+            <li><strong>Art. 6 ust. 1 lit. a RODO</strong> - zgoda (newsletter)</li>
+            <li><strong>Art. 6 ust. 1 lit. b RODO</strong> - wykonanie umowy (komentarze)</li>
+            <li><strong>Art. 6 ust. 1 lit. f RODO</strong> - prawnie uzasadniony interes (statystyki, bezpieczeństwo)</li>
+        </ul>
+    </div>
+
+    <div class="policy-section">
+        <h2>5. Udostępnianie danych</h2>
+        <p>Twoje dane możemy udostępnić:</p>
+        <ul>
+            <li><strong>Dostawcy hostingu</strong> - przechowywanie danych na serwerze</li>
+            <li><strong>Dostawcy emailingu</strong> - wysyłka newslettera</li>
+            <li><strong>Organom państwowym</strong> - na żądanie zgodnie z prawem</li>
+        </ul>
+        <p><strong>Nie sprzedajemy Twoich danych osobowych osobom trzecim.</strong></p>
+    </div>
+
+    <div class="policy-section">
+        <h2>6. Twoje prawa</h2>
+        <p>Masz prawo do:</p>
+        <ul>
+            <li><strong>Dostępu</strong> - sprawdzenia jakie dane o Tobie posiadamy</li>
+            <li><strong>Sprostowania</strong> - poprawienia nieprawidłowych danych</li>
+            <li><strong>Usunięcia</strong> - żądania usunięcia danych ("prawo do bycia zapomnianym")</li>
+            <li><strong>Ograniczenia przetwarzania</strong> - żądania zaprzestania niektórych operacji</li>
+            <li><strong>Przenoszenia danych</strong> - otrzymania danych w formie maszynowej</li>
+            <li><strong>Sprzeciwu</strong> - wobec przetwarzania na podstawie prawnie uzasadnionego interesu</li>
+            <li><strong>Cofnięcia zgody</strong> - w dowolnym momencie (newsletter)</li>
+        </ul>
+        <p>Aby skorzystać z praw, napisz na: <strong>privacy@cyberedukator.pl</strong></p>
+    </div>
+
+    <div class="policy-section">
+        <h2>7. Pliki cookies</h2>
+        <p>Używamy plików cookies do:</p>
+        <ul>
+            <li>Zapamiętania preferencji użytkownika</li>
+            <li>Utrzymania sesji zalogowanego użytkownika</li>
+            <li>Analizy statystyk odwiedzin (Google Analytics)</li>
+        </ul>
+        <p>Możesz wyłączyć cookies w ustawieniach przeglądarki, ale może to ograniczyć funkcjonalność serwisu.</p>
+    </div>
+
+    <div class="policy-section">
+        <h2>8. Bezpieczeństwo</h2>
+        <p>Stosujemy środki bezpieczeństwa:</p>
+        <ul>
+            <li>Szyfrowanie połączenia SSL/TLS</li>
+            <li>Regularne kopie zapasowe</li>
+            <li>Ograniczony dostęp do danych (tylko uprawnieni pracownicy)</li>
+            <li>Monitoring bezpieczeństwa</li>
+            <li>Regularne aktualizacje oprogramowania</li>
+        </ul>
+    </div>
+
+    <div class="policy-section">
+        <h2>9. Zmiany w polityce</h2>
+        <p>
+            Zastrzegamy sobie prawo do aktualizacji niniejszej polityki prywatności. O istotnych zmianach poinformujemy poprzez komunikat na stronie głównej.
+        </p>
+    </div>
+
+    <div class="policy-section">
+        <h2>10. Kontakt</h2>
+        <p>
+            W razie pytań dotyczących przetwarzania danych osobowych, skontaktuj się z nami:<br>
+            Email: <strong>privacy@cyberedukator.pl</strong><br>
+            Formularz: <a href="{% url 'blog:contact' %}" style="color: var(--color-primary);">Strona kontaktowa</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

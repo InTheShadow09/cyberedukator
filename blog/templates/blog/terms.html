@@ -1,0 +1,179 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Regulamin - CyberEdukator{% endblock %}
+
+{% block extra_css %}
+<style>
+    .terms-hero {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(0, 217, 255, 0.1) 100%);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .terms-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .terms-content {
+        max-width: 900px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+    }
+
+    .terms-section {
+        margin-bottom: 3rem;
+    }
+
+    .terms-section h2 {
+        color: var(--color-primary);
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .terms-section h3 {
+        color: var(--color-text);
+        font-size: 1.3rem;
+        margin: 1.5rem 0 0.75rem;
+    }
+
+    .terms-section p, .terms-section li {
+        line-height: 1.8;
+        color: var(--color-text-secondary);
+        margin-bottom: 1rem;
+    }
+
+    .terms-section ul, .terms-section ol {
+        padding-left: 2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="terms-hero">
+    <h1>📋 Regulamin</h1>
+    <p style="font-size: 1.1rem; color: var(--color-text-secondary);">
+        Obowiązuje od: 3 listopada 2025
+    </p>
+</div>
+
+<div class="terms-content">
+    <div class="terms-section">
+        <h2>§1 Postanowienia ogólne</h2>
+        <ol>
+            <li>Niniejszy Regulamin określa zasady korzystania z serwisu internetowego CyberEdukator dostępnego pod adresem cyberedukator.pl</li>
+            <li>Właścicielem i administratorem serwisu jest CyberEdukator Sp. z o.o. z siedzibą w Warszawie.</li>
+            <li>Korzystanie z serwisu jest bezpłatne i dobrowolne.</li>
+            <li>Użytkownik zobowiązany jest do korzystania z serwisu w sposób zgodny z prawem, dobrymi obyczajami oraz niniejszym Regulaminem.</li>
+        </ol>
+    </div>
+
+    <div class="terms-section">
+        <h2>§2 Definicje</h2>
+        <ul>
+            <li><strong>Serwis</strong> - serwis internetowy CyberEdukator dostępny pod adresem cyberedukator.pl</li>
+            <li><strong>Użytkownik</strong> - osoba fizyczna korzystająca z Serwisu</li>
+            <li><strong>Treści</strong> - artykuły, grafiki, komentarze publikowane w Serwisie</li>
+            <li><strong>Konto</strong> - profil użytkownika umożliwiający dodawanie komentarzy</li>
+        </ul>
+    </div>
+
+    <div class="terms-section">
+        <h2>§3 Warunki korzystania z serwisu</h2>
+        <ol>
+            <li>Korzystanie z Serwisu wymaga urządzenia z dostępem do Internetu oraz przeglądarki internetowej.</li>
+            <li>Użytkownik może przeglądać Treści bez rejestracji.</li>
+            <li>Dodawanie komentarzy nie wymaga rejestracji, ale wymaga podania imienia i adresu email.</li>
+            <li>Zabrania się korzystania z Serwisu w sposób:</li>
+            <ul>
+                <li>Naruszający prawo lub dobre obyczaje</li>
+                <li>Naruszający prawa osób trzecich</li>
+                <li>Zakłócający funkcjonowanie Serwisu</li>
+                <li>Wprowadzający złośliwe oprogramowanie</li>
+            </ul>
+        </ol>
+    </div>
+
+    <div class="terms-section">
+        <h2>§4 Prawa autorskie</h2>
+        <ol>
+            <li>Wszystkie Treści publikowane w Serwisie są chronione prawem autorskim.</li>
+            <li>Kopiowanie, modyfikowanie lub rozpowszechnianie Treści wymaga zgody CyberEdukator.</li>
+            <li>Dozwolone jest cytowanie fragmentów artykułów z podaniem źródła.</li>
+            <li>Użytkownik dodający komentarz udziela CyberEdukator niewyłącznej licencji na ich publikację.</li>
+        </ol>
+    </div>
+
+    <div class="terms-section">
+        <h2>§5 Komentarze</h2>
+        <ol>
+            <li>Użytkownik może dodawać komentarze pod artykułami.</li>
+            <li>Komentarze są moderowane przed publikacją.</li>
+            <li>Zabrania się publikowania komentarzy:</li>
+            <ul>
+                <li>Obraźliwych, wulgarnych lub dyskryminujących</li>
+                <li>Zawierających spam lub reklamy</li>
+                <li>Naruszających prawo lub dobre obyczaje</li>
+                <li>Zawierających złośliwe linki</li>
+            </ul>
+            <li>Administrator zastrzega sobie prawo do usunięcia komentarzy naruszających Regulamin.</li>
+        </ol>
+    </div>
+
+    <div class="terms-section">
+        <h2>§6 Newsletter</h2>
+        <ol>
+            <li>Użytkownik może zapisać się do newslettera podając adres email.</li>
+            <li>Newsletter zawiera informacje o nowych artykułach i aktualnościach.</li>
+            <li>Użytkownik może zrezygnować z newslettera w dowolnym momencie klikając link w wiadomości.</li>
+            <li>Newsletter wysyłany jest nie częściej niż raz w tygodniu.</li>
+        </ol>
+    </div>
+
+    <div class="terms-section">
+        <h2>§7 Odpowiedzialność</h2>
+        <ol>
+            <li>CyberEdukator dokłada wszelkich starań, aby Treści były rzetelne i aktualne.</li>
+            <li>Treści mają charakter edukacyjny i nie stanowią porady prawnej ani technicznej.</li>
+            <li>CyberEdukator nie ponosi odpowiedzialności za:</li>
+            <ul>
+                <li>Szkody wynikłe z korzystania lub niemożności korzystania z Serwisu</li>
+                <li>Przerwy w działaniu Serwisu</li>
+                <li>Treści dodawane przez Użytkowników</li>
+            </ul>
+            <li>Użytkownik korzysta z Serwisu na własną odpowiedzialność.</li>
+        </ol>
+    </div>
+
+    <div class="terms-section">
+        <h2>§8 Dane osobowe</h2>
+        <p>
+            Zasady przetwarzania danych osobowych określa <a href="{% url 'blog:privacy' %}" style="color: var(--color-primary); font-weight: 600;">Polityka Prywatności</a>.
+        </p>
+    </div>
+
+    <div class="terms-section">
+        <h2>§9 Zmiany regulaminu</h2>
+        <ol>
+            <li>CyberEdukator zastrzega sobie prawo do wprowadzania zmian w Regulaminie.</li>
+            <li>O zmianach Użytkownicy zostaną poinformowani poprzez komunikat na stronie głównej.</li>
+            <li>Zmiany wchodzą w życie w terminie wskazanym w komunikacie, nie wcześniej niż 7 dni od ogłoszenia.</li>
+            <li>Korzystanie z Serwisu po wejściu w życie zmian oznacza akceptację nowego Regulaminu.</li>
+        </ol>
+    </div>
+
+    <div class="terms-section">
+        <h2>§10 Postanowienia końcowe</h2>
+        <ol>
+            <li>W sprawach nieuregulowanych Regulaminem zastosowanie mają przepisy prawa polskiego.</li>
+            <li>Wszelkie spory rozstrzygane będą przez sąd właściwy dla siedziby CyberEdukator.</li>
+            <li>W razie pytań dotyczących Regulaminu prosimy o kontakt: <strong>kontakt@cyberedukator.pl</strong></li>
+        </ol>
+    </div>
+</div>
+{% endblock %}
